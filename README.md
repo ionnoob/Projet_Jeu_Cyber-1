@@ -4,15 +4,6 @@ Jeu de simulation d'élevage de créatures virtuelles, inspiré des Tamagotchis,
 
 Le joueur adopte une créature issue d'un œuf, lui donne un nom et s'en occupe tout au long de sa vie : il la nourrit, joue avec elle, la fait dormir et la soigne. Ses choix influencent l'état de la créature, son développement et la forme qu'elle prendra à l'âge adulte. L'objectif est de découvrir les six formes adultes afin de compléter sa collection.
 
-## Équipe
-
-| Membre | Rôle |
-| --- | --- |
-| _à compléter_ | Logique du jeu (créature, espèces, actions, tours) |
-| _à compléter_ | Boucle de jeu et affichage terminal |
-| _à compléter_ | Spécifications fonctionnelles et documentation |
-| _à compléter_ | Fonctionnalités futures et tests |
-
 ## Prérequis
 
 - Python 3.10 ou supérieur
