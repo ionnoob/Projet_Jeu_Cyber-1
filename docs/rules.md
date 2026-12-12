@@ -90,10 +90,10 @@ Une saisie invalide (lettre, saisie vide, nombre hors de la liste) affiche « Ch
 
 ```
 === Nyx (Chat) - Âge : 4 ===
-Faim     :  30/100 [######..............]
-Énergie  :  70/100 [##############......]
-Bonheur  :  60/100 [############........]
-Santé    :  80/100 [################....]
+Faim     : [######..............] 30/100
+Énergie  : [##############......] 70/100
+Bonheur  : [############........] 60/100
+Santé    : [################....] 80/100
 ```
 
 ## Fin de partie
