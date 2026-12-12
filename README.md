@@ -47,22 +47,4 @@ Projet_Jeu_Cyber-1/
 
 Seule la partie `ui/` affiche du texte ou lit les saisies du joueur ; le reste du code contient uniquement la logique du jeu.
 
-## Avancement
 
-### Jalon J1
-
-- [ ] Création d'une créature parmi les trois espèces, choix de son nom
-- [ ] Affichage des quatre caractéristiques : faim, énergie, bonheur, santé
-- [ ] Actions principales : nourrir, jouer, dormir, soigner
-- [ ] Système de tours et évolution automatique des besoins
-- [ ] Gestion des choix invalides et des actions impossibles
-- [ ] Spécifications fonctionnelles (T1)
-
-### Jalons suivants
-
-- [ ] Évolution des créatures (bébé, adolescent, adulte) et six formes adultes
-- [ ] Événements aléatoires
-- [ ] Deux mini-jeux et boutique
-- [ ] Collection
-- [ ] Sauvegarde et chargement
-- [ ] Deux fonctionnalités additionnelles (à faire valider)
