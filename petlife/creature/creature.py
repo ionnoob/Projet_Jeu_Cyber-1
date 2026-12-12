@@ -1,61 +1,50 @@
-"""La créature du joueur, ses caractéristiques et les règles de son nom."""
+"""La créature du joueur, ses caractéristiques et les règles de son nom.
 
-from dataclasses import dataclass
-from enum import Enum, auto
+Une créature est un dictionnaire qui contient son nom, son espèce,
+ses quatre caractéristiques et son âge.
+"""
 
 from petlife import config
-from petlife.creature.species import Species
 from petlife.utils.helpers import clamp
 
 
-class NameCheck(Enum):
-    """Résultat de la vérification d'un nom saisi par le joueur."""
-
-    OK = auto()
-    TOO_LONG = auto()
-    INVALID_CHARACTER = auto()
-
-
-@dataclass
-class Creature:
-    """Une créature : son nom, son espèce, ses quatre caractéristiques et son âge."""
-
-    name: str
-    species: Species
-    hunger: int = config.START_HUNGER
-    energy: int = config.START_ENERGY
-    happiness: int = config.START_HAPPINESS
-    health: int = config.START_HEALTH
-    age: int = config.START_AGE
-
-    def keep_stats_in_bounds(self) -> None:
-        """Ramène les quatre caractéristiques entre 0 et 100."""
-        self.hunger = clamp(self.hunger, config.STAT_MIN, config.STAT_MAX)
-        self.energy = clamp(self.energy, config.STAT_MIN, config.STAT_MAX)
-        self.happiness = clamp(self.happiness, config.STAT_MIN, config.STAT_MAX)
-        self.health = clamp(self.health, config.STAT_MIN, config.STAT_MAX)
-
-    def is_alive(self) -> bool:
-        """Indique si la créature est encore en vie (santé supérieure à 0)."""
-        return self.health > config.STAT_MIN
+def create_creature(species, name):
+    """Crée une nouvelle créature de l'espèce donnée avec les valeurs de départ."""
+    creature = {
+        "name": name,
+        "species": species,
+        "hunger": config.START_HUNGER,
+        "energy": config.START_ENERGY,
+        "happiness": config.START_HAPPINESS,
+        "health": config.START_HEALTH,
+        "age": config.START_AGE,
+    }
+    return creature
 
 
-def check_name(raw_name: str, species: Species) -> tuple[NameCheck, str]:
+def keep_stats_in_bounds(creature):
+    """Ramène les quatre caractéristiques de la créature entre 0 et 100."""
+    for stat in ["hunger", "energy", "happiness", "health"]:
+        creature[stat] = clamp(creature[stat], config.STAT_MIN, config.STAT_MAX)
+
+
+def is_alive(creature):
+    """Renvoie True si la créature est encore en vie (santé supérieure à 0)."""
+    return creature["health"] > config.STAT_MIN
+
+
+def check_name(raw_name, species):
     """Vérifie le nom saisi et renvoie (résultat, nom retenu).
 
+    Le résultat vaut "ok", "too_long" ou "invalid_character".
     Un nom vide est remplacé par le nom de l'espèce, comme dans Pokémon.
     """
     name = raw_name.strip()
     if name == "":
-        return NameCheck.OK, species.name
+        return "ok", species["name"]
     if len(name) > config.NAME_MAX_LENGTH:
-        return NameCheck.TOO_LONG, name
+        return "too_long", name
     for character in name:
-        if not (character.isalnum() or character in config.NAME_ALLOWED_SYMBOLS):
-            return NameCheck.INVALID_CHARACTER, name
-    return NameCheck.OK, name
-
-
-def create_creature(species: Species, name: str) -> Creature:
-    """Crée une créature de l'espèce donnée avec les valeurs de départ."""
-    return Creature(name=name, species=species)
+        if not character.isalnum() and character not in config.NAME_ALLOWED_SYMBOLS:
+            return "invalid_character", name
+    return "ok", name
