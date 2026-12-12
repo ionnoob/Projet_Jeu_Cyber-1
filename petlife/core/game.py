@@ -1,32 +1,13 @@
 """Déroulement d'une partie : création de la créature puis boucle des tours."""
 
-from petlife.actions.actions import Action, ActionResult, perform_action
+from petlife.actions.actions import feed, heal, play, sleep
 from petlife.core.turn import advance_turn
-from petlife.creature.creature import create_creature
+from petlife.creature.creature import create_creature, is_alive
 from petlife.creature.species import ALL_SPECIES
 from petlife.ui import terminal
 
-MENU_OPTIONS = (
-    (1, "Nourrir"),
-    (2, "Jouer"),
-    (3, "Dormir"),
-    (4, "Soigner"),
-    (5, "Voir l'état"),
-    (0, "Quitter"),
-)
 
-ACTIONS_BY_CHOICE = {
-    1: Action.FEED,
-    2: Action.PLAY,
-    3: Action.SLEEP,
-    4: Action.HEAL,
-}
-
-STATUS_CHOICE = 5
-QUIT_CHOICE = 0
-
-
-def run_game() -> None:
+def run_game():
     """Lance une partie complète, de la création de la créature à la fin."""
     terminal.show_welcome()
     species = terminal.ask_species(ALL_SPECIES)
@@ -36,25 +17,32 @@ def run_game() -> None:
     terminal.show_status(creature)
 
     while True:
-        choice = terminal.ask_menu_choice(MENU_OPTIONS)
+        choice = terminal.ask_menu_choice()
 
-        if choice == QUIT_CHOICE:
+        if choice == 0:
             terminal.show_goodbye()
             return
-        if choice == STATUS_CHOICE:
+        if choice == 5:
             terminal.show_status(creature)
             continue
 
-        action = ACTIONS_BY_CHOICE[choice]
-        result = perform_action(action, creature)
-        if result is not ActionResult.OK:
+        if choice == 1:
+            result = feed(creature)
+        elif choice == 2:
+            result = play(creature)
+        elif choice == 3:
+            result = sleep(creature)
+        else:
+            result = heal(creature)
+
+        if result != "ok":
             terminal.show_refusal(creature, result)
             continue
 
-        terminal.show_action_done(creature, action)
+        terminal.show_action_done(creature, choice)
         advance_turn(creature)
         terminal.show_status(creature)
 
-        if not creature.is_alive():
+        if not is_alive(creature):
             terminal.show_death(creature)
             return
