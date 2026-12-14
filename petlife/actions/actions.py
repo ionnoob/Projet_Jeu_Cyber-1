@@ -1,7 +1,7 @@
-"""Les quatre actions principales : nourrir, jouer, dormir et soigner.
+"""Les 4 actions principales : feed, play, sleep, heal.
 
-Chaque action renvoie "ok" si elle a été réalisée, ou la raison du refus.
-Ce module n'affiche rien : c'est le terminal qui affiche les messages.
+Chaque fct renvoie "ok" si sa a marché, sinon la raison du refus.
+Pas de print ici, c'est terminal.py qui affiche les msg.
 """
 
 from petlife import config
@@ -9,17 +9,18 @@ from petlife.creature.creature import keep_stats_in_bounds
 
 
 def feed(creature):
-    """Nourrit la créature si elle a faim. Renvoie "ok" ou "not_hungry"."""
+    """Nourrit la creature si elle a faim. Returns "ok" or "not_hungry"."""
     if creature["hunger"] < config.FEED_MIN_HUNGER:
         return "not_hungry"
     creature["hunger"] += config.FEED_HUNGER
     creature["health"] += config.FEED_HEALTH
+    # on remet tout entre 0 et 100
     keep_stats_in_bounds(creature)
     return "ok"
 
 
 def play(creature):
-    """Joue avec la créature si elle a assez d'énergie. Renvoie "ok" ou "too_tired"."""
+    """Play with the creature if it has enough energy ("ok" ou "too_tired")."""
     if creature["energy"] < config.PLAY_MIN_ENERGY:
         return "too_tired"
     creature["happiness"] += config.PLAY_HAPPINESS
@@ -30,7 +31,7 @@ def play(creature):
 
 
 def sleep(creature):
-    """Fait dormir la créature si elle est fatiguée. Renvoie "ok" ou "not_sleepy"."""
+    """Fait dormir la creature si elle est fatigué ("ok" / "not_sleepy")."""
     if creature["energy"] > config.SLEEP_MAX_ENERGY:
         return "not_sleepy"
     creature["energy"] += config.SLEEP_ENERGY
@@ -40,7 +41,7 @@ def sleep(creature):
 
 
 def heal(creature):
-    """Soigne la créature si elle n'est pas en pleine forme. Renvoie "ok" ou "already_healthy"."""
+    """Soigne la creature sauf si elle est deja en forme ("ok" ou "already_healthy")."""
     if creature["health"] >= config.HEAL_MAX_HEALTH:
         return "already_healthy"
     creature["health"] += config.HEAL_HEALTH
