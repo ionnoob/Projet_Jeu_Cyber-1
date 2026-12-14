@@ -1,7 +1,8 @@
-"""Les trois espèces de créatures et l'évolution de leurs besoins."""
+"""Les 3 especes (des dicos) et comment leurs besoins evoluent a chaque tour."""
 
 from petlife import config
 
+# Fenrir = le loup, a besoin de jouer svt (bonheur baisse x2)
 FENRIR = {
     "name": "Fenrir",
     "animal": "Loup",
@@ -11,6 +12,7 @@ FENRIR = {
     "happiness_per_turn": config.FENRIR_HAPPINESS_PER_TURN,
 }
 
+# Rakan = fox, needs more attention (everything goes down a bit faster)
 RAKAN = {
     "name": "Rakan",
     "animal": "Renard",
@@ -20,6 +22,7 @@ RAKAN = {
     "happiness_per_turn": config.RAKAN_HAPPINESS_PER_TURN,
 }
 
+# Nyx = le chat, dort bcp (energie baisse x2)
 NYX = {
     "name": "Nyx",
     "animal": "Chat",
@@ -29,4 +32,5 @@ NYX = {
     "happiness_per_turn": config.NYX_HAPPINESS_PER_TURN,
 }
 
+# meme ordre que dans le menu (1, 2, 3)
 ALL_SPECIES = [FENRIR, RAKAN, NYX]
