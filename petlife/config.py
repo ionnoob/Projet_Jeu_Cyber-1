@@ -1,25 +1,24 @@
-"""Constantes du jeu PetLife.
+"""Constantes du jeu, toute les valeurs numeriques sont ici.
 
-Toutes les valeurs numériques du jeu sont regroupées ici. Elles doivent rester
-identiques à celles documentées dans docs/rules.md.
+Doit rester pareil que docs/rules.md !!
 """
 
-# --- Limites des caractéristiques ---
+# limites des stats
 STAT_MIN = 0
 STAT_MAX = 100
 
-# --- Valeurs de départ (identiques pour toutes les espèces) ---
+# valeurs de depart (pareil pr les 3 especes)
 START_HUNGER = 30
 START_ENERGY = 70
 START_HAPPINESS = 60
 START_HEALTH = 80
 START_AGE = 0
 
-# --- Nom de la créature ---
+# nom de la creature, max 12 char comme les surnoms pokemon
 NAME_MAX_LENGTH = 12
 NAME_ALLOWED_SYMBOLS = " -'."
 
-# --- Évolution des besoins à chaque tour, par espèce ---
+# needs per turn for each species
 FENRIR_HUNGER_PER_TURN = 5
 FENRIR_ENERGY_PER_TURN = -4
 FENRIR_HAPPINESS_PER_TURN = -6
@@ -32,35 +31,35 @@ NYX_HUNGER_PER_TURN = 5
 NYX_ENERGY_PER_TURN = -8
 NYX_HAPPINESS_PER_TURN = -3
 
-# --- Action : nourrir ---
+# --- Feed (nourrir) ---
 FEED_HUNGER = -30
 FEED_HEALTH = 5
 FEED_MIN_HUNGER = 20          # refusé si faim < 20
 
-# --- Action : jouer ---
+# --- Play ---
 PLAY_HAPPINESS = 20
 PLAY_ENERGY = -20
 PLAY_HUNGER = 10
-PLAY_MIN_ENERGY = 20          # refusé si énergie < 20
+PLAY_MIN_ENERGY = 20          # refused if energy < 20
 
-# --- Action : dormir ---
+# --- Sleep (dormir) ---
 SLEEP_ENERGY = 40
 SLEEP_HUNGER = 10
-SLEEP_MAX_ENERGY = 80         # refusé si énergie > 80
+SLEEP_MAX_ENERGY = 80         # refuse si energie > 80
 
-# --- Action : soigner ---
+# --- Heal / soigner ---
 HEAL_HEALTH = 25
 HEAL_HAPPINESS = -5
-HEAL_MAX_HEALTH = 90          # refusé si santé >= 90
+HEAL_MAX_HEALTH = 90          # pas possible si santé >= 90
 
-# --- Évolution de la santé à chaque tour (effets cumulables) ---
+# santé a chaque tour (sa s'additionne)
 STARVING_MIN_HUNGER = 80      # faim >= 80
 STARVING_HEALTH = -5
-EXHAUSTED_MAX_ENERGY = 10     # énergie <= 10
+EXHAUSTED_MAX_ENERGY = 10     # energie <= 10
 EXHAUSTED_HEALTH = -5
 SAD_MAX_HAPPINESS = 15        # bonheur <= 15
 SAD_HEALTH = -3
-WELL_MAX_HUNGER = 50          # tout va bien si faim <= 50,
-WELL_MIN_ENERGY = 30          # énergie >= 30
+WELL_MAX_HUNGER = 50          # tt va bien si faim <= 50,
+WELL_MIN_ENERGY = 30          # energie >= 30
 WELL_MIN_HAPPINESS = 40       # et bonheur >= 40
 WELL_HEALTH = 2
